@@ -1,0 +1,1547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aroma - Restaurant</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="Sleek_Logo_for_Restaurant_Aroma_with_Aroma_Wave-removebg-preview.png" alt="Restaurant Logo">
+                <span>Aroma</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#" class="nav-link active">Home</a></li>
+                <li><a href="#appetizers" class="nav-link">Appetizers</a></li>
+                <li><a href="#salads" class="nav-link">Salads</a></li>
+                <li><a href="#mains" class="nav-link">Main Courses</a></li>
+                <li><a href="#pizza" class="nav-link">Pizza</a></li>
+                <li><a href="#seafood" class="nav-link">Seafood</a></li>
+                <li><a href="#cocktails" class="nav-link">Cocktails</a></li>
+                <li><a href="#wine" class="nav-link">Wine</a></li>
+                <li><a href="#desserts" class="nav-link">Desserts</a></li>
+                <li><a href="#coffee" class="nav-link">Coffee</a></li>
+                <li><a href="#brunch" class="nav-link">Brunch</a></li>
+                <li><a href="#reservations" class="nav-link">Reservations</a></li>  
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="search-btn"><i class="fas fa-search"></i></button>
+                <button class="cart-btn" onclick="toggleCart()">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </button>
+                <button class="signin-btn"><i class="fas fa-user"></i> Sign In</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Shopping Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Your Order</h3>
+            <button class="close-cart" onclick="toggleCart()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <p class="empty-cart">Your cart is empty</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <strong>Total: $<span id="cartTotal">0.00</span></strong>
+            </div>
+            <button class="checkout-btn" onclick="checkout()">
+                <i class="fas fa-credit-card"></i> Checkout
+            </button>
+        </div>
+    </div>
+
+    <!-- Cart Overlay -->
+    <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Savor the Art of Flavor</h1>
+            <p>Experience a culinary journey with our exquisite Italian and American dishes, crafted with passion and the freshest ingredients.</p>
+            <button class="cta-button">Explore Our Menu</button>
+        </div>
+        <div class="hero-categories">
+            <div class="category-item" data-section="appetizers">
+                <i class="fas fa-utensils"></i>
+                <span>Appetizers</span>
+            </div>
+            <div class="category-item" data-section="salads">
+                <i class="fas fa-leaf"></i>
+                <span>Fresh Salads</span>
+            </div>
+            <div class="category-item" data-section="mains">
+                <i class="fas fa-hamburger"></i>
+                <span>Main Courses</span>
+            </div>
+            <div class="category-item" data-section="pizza">
+                <i class="fas fa-pizza-slice"></i>
+                <span>Wood-Fired Pizza</span>
+            </div>
+            <div class="category-item" data-section="seafood">
+                <i class="fas fa-fish"></i>
+                <span>Fresh Seafood</span>
+            </div>
+            <div class="category-item" data-section="cocktails">
+                <i class="fas fa-cocktail"></i>
+                <span>Craft Cocktails</span>
+            </div>
+            <div class="category-item" data-section="wine">
+                <i class="fas fa-wine-glass"></i>
+                <span>Fine Wines</span>
+            </div>
+            <div class="category-item" data-section="desserts">
+                <i class="fas fa-birthday-cake"></i>
+                <span>Sweet Desserts</span>
+            </div>
+            <div class="category-item" data-section="coffee">
+                <i class="fas fa-coffee"></i>
+                <span>Gourmet Coffee</span>
+            </div>
+            <div class="category-item" data-section="brunch">
+                <i class="fas fa-sun"></i>
+                <span>Weekend Brunch</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Appetizers Section -->
+    <section class="menu-section" id="appetizers">
+        <div class="container">
+            <h2>Appetizers & Starters</h2>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <img src="Trio Bruscheta.jpg" alt="Bruschetta Trio">
+                    <div class="item-content">
+                        <h3>Bruschetta Trio</h3>
+                        <span class="cuisine-tag italian">Italian</span>
+                        <p>Three varieties: classic tomato basil, mushroom truffle, and goat cheese with honey.</p>
+                        <div class="item-footer">
+                            <span class="price">$4.50</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Bruschetta Trio', 12.00)">
+                                <i class="fas fa-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <img src="Buffalo Wings.jpg" alt="Buffalo Wings">
+                    <div class="item-content">
+                        <h3>Buffalo Wings</h3>
+                        <span class="cuisine-tag american">American</span>
+                        <p>Crispy chicken wings tossed in spicy buffalo sauce, served with celery and blue cheese dip.</p>
+                        <div class="item-footer">
+                            <span class="price">$5.00</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Buffalo Wings', 14.50)">
+                                <i class="fas fa-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <img src="calamari fritti.jpg" alt="Calamari Fritti">
+                    <div class="item-content">
+                        <h3>Calamari Fritti</h3>
+                        <span class="cuisine-tag italian">Italian</span>
+                        <p>Golden fried squid rings served with marinara sauce and lemon aioli.</p>
+                        <div class="item-footer">
+                            <span class="price">$5.50</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Calamari Fritti', 16.00)">
+                                <i class="fas fa-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <img src="loaded nachos.jpg" alt="Loaded Nachos">
+                    <div class="item-content">
+                        <h3>Loaded Nachos Supreme</h3>
+                        <span class="cuisine-tag american">American</span>
+                        <p>Crispy tortilla chips with cheese, jalapeños, sour cream, guacamole, and pulled pork.</p>
+                        <div class="item-footer">
+                            <span class="price">$6.00</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Loaded Nachos Supreme', 15.50)">
+                                <i class="fas fa-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <img src="antipasto plater.jpg" alt="Antipasto Platter">
+                    <div class="item-content">
+                        <h3>Antipasto Platter</h3>
+                        <span class="cuisine-tag italian">Italian</span>
+                        <p>Cured meats, artisanal cheeses, olives, roasted peppers, and crusty bread.</p>
+                        <div class="item-footer">
+                            <span class="price">$7.00</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Antipasto Platter', 18.00)">
+                                <i class="fas fa-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <img src="Shrimp cocktail.jpg" alt="Shrimp Cocktail">
+                    <div class="item-content">
+                        <h3>Jumbo Shrimp Cocktail</h3>
+                        <span class="cuisine-tag american">American</span>
+                        <p>Six jumbo shrimp served chilled with cocktail sauce and lemon wedges.</p>
+                        <div class="item-footer">
+                            <span class="price">$8.00</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Jumbo Shrimp Cocktail', 17.00)">
+                                <i class="fas fa-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <img src="stuffed mushrooms.jpg" alt="Stuffed Mushrooms">
+                    <div class="item-content">
+                        <h3>Stuffed Mushrooms</h3>
+                        <span class="cuisine-tag italian">Italian</span>
+                        <p>Button mushrooms stuffed with Italian sausage, breadcrumbs, and parmesan cheese.</p>
+                        <div class="item-footer">
+                            <span class="price">$4.50</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Stuffed Mushrooms', 13.50)">
+                                <i class="fas fa-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <img src="spinach artichoke.jpg" alt="Spinach Artichoke Dip">
+                    <div class="item-content">
+                        <h3>Spinach Artichoke Dip</h3>
+                        <span class="cuisine-tag american">American</span>
+                        <p>Creamy blend of spinach, artichokes, and cheese served hot with tortilla chips.</p>
+                        <div class="item-footer">
+                            <span class="price">$4.00</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Spinach Artichoke Dip', 11.50)">
+                                <i class="fas fa-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Salads Section -->
+    <section class="menu-section" id="salads">
+        <div class="container">
+            <h2>Fresh Salads</h2>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <img src="quinoa-salad.jpg" alt="Mediterranean Quinoa Salad">
+                    <div class="item-content">
+                        <h3>Mediterranean Quinoa Salad</h3>
+                        <p>Quinoa with cherry tomatoes, cucumber, bell peppers, chickpeas, and lemon-tahini dressing.</p>
+                        <div class="item-footer">
+                            <span class="price">$5.00</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Mediterranean Quinoa Salad', 15.00)">
+                                <i class="fas fa-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <img src="grilled.jpg" alt="Grilled Chicken Salad">
+                    <div class="item-content">
+                        <h3>Grilled Chicken Salad</h3>
+                        <p>Mixed greens with grilled chicken breast, avocado, corn, black beans, and chipotle ranch.</p>
+                        <div class="item-footer">
+                            <span class="price">$6.00</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Grilled Chicken Salad', 16.50)">
+                                <i class="fas fa-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <img src="spinach salad.jpg" alt="Spinach & Berry Salad">
+                    <div class="item-content">
+                        <h3>Spinach & Berry Salad</h3>
+                        <p>Baby spinach, mixed berries, candied pecans, goat cheese, and raspberry vinaigrette.</p>
+                        <div class="item-footer">
+                            <span class="price">$5.50</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Spinach & Berry Salad', 14.50)">
+                                <i class="fas fa-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <img src="caesar salad.jpg" alt="Caesar Salad">
+                    <div class="item-content">
+                        <h3>Caesar Salad</h3>
+                        <p>Crisp romaine lettuce, parmesan cheese, croutons, and our signature Caesar dressing.</p>
+                        <div class="item-footer">
+                            <span class="price">$4.50</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Classic Caesar Salad', 13.00)">
+                                <i class="fas fa-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <img src="caprse salad.jpg" alt="Caprese Salad">
+                    <div class="item-content">
+                        <h3>Caprese Salad</h3>
+                        <span class="cuisine-tag italian">Italian</span>
+                        <p>Fresh mozzarella, ripe tomatoes, basil leaves, and balsamic glaze drizzle.</p>
+                        <div class="item-footer">
+                            <span class="price">$5.00</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Caprese Salad', 14.00)">
+                                <i class="fas fa-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <img src="copp salad.jpg" alt="Cobb Salad">
+                    <div class="item-content">
+                        <h3>Classic Cobb Salad</h3>
+                        <span class="cuisine-tag american">American</span>
+                        <p>Mixed greens, bacon, blue cheese, hard-boiled egg, tomatoes, and ranch dressing.</p>
+                        <div class="item-footer">
+                            <span class="price">$6.50</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Classic Cobb Salad', 17.50)">
+                                <i class="fas fa-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <img src="asian sesame salad.jpg" alt="Asian Sesame Salad">
+                    <div class="item-content">
+                        <h3>Asian Sesame Salad</h3>
+                        <p>Mixed greens, mandarin oranges, almonds, crispy noodles, and sesame ginger dressing.</p>
+                        <div class="item-footer">
+                            <span class="price">$5.00</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Asian Sesame Salad', 15.50)">
+                                <i class="fas fa-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <img src="Kale power salad.jpg" alt="Kale Power Salad">
+                    <div class="item-content">
+                        <h3>Kale Power Salad</h3>
+                        <p>Massaged kale, quinoa, roasted sweet potato, pumpkin seeds, and lemon vinaigrette.</p>
+                        <div class="item-footer">
+                            <span class="price">$5.00</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Kale Power Salad', 16.00)">
+                                <i class="fas fa-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Courses Section -->
+    <section class="menu-section" id="mains">
+        <div class="container">
+            <h2>Main Courses</h2>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <img src="spahgeti.jpeg" alt="Spaghetti Carbonara">
+                    <div class="item-content">
+                        <h3>Spaghetti Carbonara</h3>
+                        <span class="cuisine-tag italian">Italian</span>
+                        <p>Classic Roman pasta with crispy guanciale, egg yolk, Pecorino Romano, and black pepper.</p>
+                        <div class="item-footer">
+                            <span class="price">$5.50</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Spaghetti Carbonara', 18.50)">
+                                <i class="fas fa-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <img src="images.jpg" alt="New York Strip Steak">
+                    <div class="item-content">
+                        <h3>New York Strip Steak</h3>
+                        <span class="cuisine-tag american">American</span>
+                        <p>Perfectly grilled 12oz New York strip steak, served with roasted asparagus and garlic mashed potatoes.</p>
+                        <div class="item-footer">
+                            <span class="price">$13.00</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('New York Strip Steak', 32.00)">
+                                <i class="fas fa-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <img src="classic cheeseburger.jpg" alt="Classic Cheeseburger">
+                    <div class="item-content">
+                        <h3>Classic Cheeseburger</h3>
+                        <span class="cuisine-tag american">American</span>
+                        <p>Juicy beef patty, cheddar cheese, lettuce, tomato, onion, pickles, and our special sauce on a brioche bun.</p>
+                        <div class="item-footer">
+                            <span class="price">$4.00</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Classic Cheeseburger', 14.00)">
+                                <i class="fas fa-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <img src="chicken alfredo.jpg" alt="Chicken Alfredo">
+                    <div class="item-content">
+                        <h3>Chicken Alfredo</h3>
+                        <span class="cuisine-tag italian">Italian</span>
+                        <p>Creamy Fettuccine Alfredo with tender grilled chicken, Parmesan cheese, and fresh parsley.</p>
+                        <div class="item-footer">
+                            <span class="price">$6.50</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Chicken Alfredo', 19.50)">
+                                <i class="fas fa-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <img src="bbq.jpg" alt="BBQ Ribs">
+                    <div class="item-content">
+                        <h3>BBQ Ribs</h3>
+                        <span class="cuisine-tag american">American</span>
+                        <p>Slow-cooked, fall-off-the-bone pork ribs smothered in smoky BBQ sauce, with coleslaw and cornbread.</p>
+                        <div class="item-footer">
+                            <span class="price">$13.00</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('BBQ Ribs', 24.00)">
+                                <i class="fas fa-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <img src="lobster ravioli.jpg" alt="Lobster Ravioli">
+                    <div class="item-content">
+                        <h3>Lobster Ravioli</h3>
+                        <span class="cuisine-tag italian">Italian</span>
+                        <p>House-made ravioli filled with fresh lobster meat in a creamy tomato basil sauce.</p>
+                        <div class="item-footer">
+                            <span class="price">$12.00</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Lobster Ravioli', 28.00)">
+                                <i class="fas fa-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <img src="Chicken Parmesan.jpg" alt="Chicken Parmesan">
+                    <div class="item-content">
+                        <h3>Chicken Parmesan</h3>
+                        <span class="cuisine-tag italian">Italian</span>
+                        <p>Breaded chicken breast topped with marinara sauce and melted mozzarella, served with spaghetti.</p>
+                        <div class="item-footer">
+                            <span class="price">$7.00</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Chicken Parmesan', 21.00)">
+                                <i class="fas fa-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <img src="beef tenderloin.jpg" alt="Beef Tenderloin">
+                    <div class="item-content">
+                        <h3>Beef Tenderloin</h3>
+                        <span class="cuisine-tag american">American</span>
+                        <p>8oz beef tenderloin with red wine reduction, roasted vegetables, and herb butter.</p>
+                        <div class="item-footer">
+                            <span class="price">$15.00</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Beef Tenderloin', 36.00)">
+                                <i class="fas fa-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pizza Section -->
+    <section class="menu-section pizza-section" id="pizza">
+        <div class="container">
+            <h2>Wood-Fired Pizza</h2>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <img src="margarita pizza.webp" alt="Margherita Pizza">
+                    <div class="item-content">
+                        <h3>Margherita Pizza</h3>
+                        <span class="cuisine-tag italian">Italian</span>
+                        <p>Traditional Neapolitan pizza with San Marzano tomatoes, fresh mozzarella, basil, and olive oil.</p>
+                        <div class="item-footer">
+                            <span class="price">$3.50</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Margherita Pizza', 16.00)">
+                                <i class="fas fa-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <img src="peperoni pizza.jpg" alt="Pepperoni Pizza">
+                    <div class="item-content">
+                        <h3>Pepperoni Pizza</h3>
+                        <span class="cuisine-tag american">American</span>
+                        <p>Classic pepperoni pizza with mozzarella cheese and our signature tomato sauce.</p>
+                        <div class="item-footer">
+                            <span class="price">$4.00</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Pepperoni Pizza', 18.00)">
+                                <i class="fas fa-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <img src="pizza stagioni.webp" alt="Quattro Stagioni">
+                    <div class="item-content">
+                        <h3>Quattro Stagioni</h3>
+                        <span class="cuisine-tag italian">Italian</span>
+                        <p>Four seasons pizza with artichokes, mushrooms, ham, and olives on four quarters.</p>
+                        <div class="item-footer">
+                            <span class="price">$4.00</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Quattro Stagioni', 22.00)">
+                                <i class="fas fa-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <img src="bbq chicken.jpg" alt="BBQ Chicken Pizza">
+                    <div class="item-content">
+                        <h3>BBQ Chicken Pizza</h3>
+                        <span class="cuisine-tag american">American</span>
+                        <p>Grilled chicken, BBQ sauce, red onions, cilantro, and smoked gouda cheese.</p>
+                        <div class="item-footer">
+                            <span class="price">$4.00</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('BBQ Chicken Pizza', 20.00)">
+                                <i class="fas fa-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <img src="Prosciutto Arugula.jpg" alt="Prosciutto Arugula">
+                    <div class="item-content">
+                        <h3>Prosciutto & Arugula</h3>
+                        <span class="cuisine-tag italian">Italian</span>
+                        <p>Prosciutto di Parma, fresh arugula, cherry tomatoes, and shaved parmesan.</p>
+                        <div class="item-footer">
+                            <span class="price">$4.50</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Prosciutto & Arugula', 24.00)">
+                                <i class="fas fa-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <img src="meat lovers.jpg" alt="Meat Lovers">
+                    <div class="item-content">
+                        <h3>Meat Lovers</h3>
+                        <span class="cuisine-tag american">American</span>
+                        <p>Pepperoni, Italian sausage, bacon, ham, and ground beef with mozzarella cheese.</p>
+                        <div class="item-footer">
+                            <span class="price">$4.50</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Meat Lovers', 25.00)">
+                                <i class="fas fa-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seafood Section -->
+    <section class="menu-section seafood-section" id="seafood">
+        <div class="container">
+            <h2>Fresh Seafood</h2>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <img src="grilled salmon.jpg" alt="Grilled Salmon">
+                    <div class="item-content">
+                        <h3>Grilled Atlantic Salmon</h3>
+                        <p>Fresh salmon fillet grilled to perfection, served with lemon herb butter and seasonal vegetables.</p>
+                        <div class="item-footer">
+                            <span class="price">$12.00</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Grilled Atlantic Salmon', 26.00)">
+                                <i class="fas fa-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <img src="Seafood linguin.jpg" alt="Seafood Linguine">
+                    <div class="item-content">
+                        <h3>Seafood Linguine</h3>
+                        <span class="cuisine-tag italian">Italian</span>
+                        <p>Linguine pasta with shrimp, scallops, mussels, and clams in white wine garlic sauce.</p>
+                        <div class="item-footer">
+                            <span class="price">$13.00</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Seafood Linguine', 28.00)">
+                                <i class="fas fa-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <img src="pan seared halibut.jpg" alt="Pan-Seared Halibut">
+                    <div class="item-content">
+                        <h3>Pan-Seared Halibut</h3>
+                        <p>Fresh halibut with lemon caper sauce, roasted fingerling potatoes, and asparagus.</p>
+                        <div class="item-footer">
+                            <span class="price">$14.00</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Pan-Seared Halibut', 32.00)">
+                                <i class="fas fa-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <img src="lobster tail.jpg" alt="Lobster Tail">
+                    <div class="item-content">
+                        <h3>Lobster Tail</h3>
+                        <p>8oz lobster tail with drawn butter, garlic mashed potatoes, and grilled vegetables.</p>
+                        <div class="item-footer">
+                            <span class="price">$20.00</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Lobster Tail', 38.00)">
+                                <i class="fas fa-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <img src="cioppino.webp" alt="Cioppino">
+                    <div class="item-content">
+                        <h3>Cioppino</h3>
+                        <span class="cuisine-tag italian">Italian</span>
+                        <p>San Francisco-style seafood stew with crab, shrimp, mussels, and fish in tomato broth.</p>
+                        <div class="item-footer">
+                            <span class="price">$18.00</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Cioppino', 30.00)">
+                                <i class="fas fa-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <img src="blackened mahi mahi.jpg" alt="Blackened Mahi Mahi">
+                    <div class="item-content">
+                        <h3>Blackened Mahi Mahi</h3>
+                        <p>Cajun-spiced mahi mahi with coconut rice, black beans, and mango salsa.</p>
+                        <div class="item-footer">
+                            <span class="price">$13.00</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Blackened Mahi Mahi', 24.00)">
+                                <i class="fas fa-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cocktails Section -->
+    <section class="menu-section cocktails-section" id="cocktails">
+        <div class="container">
+            <h2>Craft Cocktails</h2>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <img src="Classic Martini.jpg" alt="Classic Martini">
+                    <div class="item-content">
+                        <h3>Classic Martini</h3>
+                        <p>Premium gin or vodka with dry vermouth, garnished with olives or a lemon twist.</p>
+                        <div class="item-footer">
+                            <span class="price">$5.00</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Classic Martini', 12.00)">
+                                <i class="fas fa-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <img src="old fashioned.webp" alt="Old Fashioned">
+                    <div class="item-content">
+                        <h3>Old Fashioned</h3>
+                        <p>Bourbon whiskey muddled with sugar, bitters, and orange peel, served over ice.</p>
+                        <div class="item-footer">
+                            <span class="price">$5.50</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Old Fashioned', 13.50)">
+                                <i class="fas fa-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <img src="fresh mojito.jpg" alt="Fresh Mojito">
+                    <div class="item-content">
+                        <h3>Fresh Mojito</h3>
+                        <p>White rum, fresh mint, lime juice, sugar, and soda water for a refreshing tropical taste.</p>
+                        <div class="item-footer">
+                            <span class="price">$4.50</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Fresh Mojito', 11.00)">
+                                <i class="fas fa-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <img src="negroni.webp" alt="Negroni">
+                    <div class="item-content">
+                        <h3>Negroni</h3>
+                        <p>Equal parts gin, Campari, and sweet vermouth, garnished with an orange peel.</p>
+                        <div class="item-footer">
+                            <span class="price">$5.50</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Negroni', 12.50)">
+                                <i class="fas fa-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <img src="house margarita.jpg" alt="House Margarita">
+                    <div class="item-content">
+                        <h3>House Margarita</h3>
+                        <p>Premium tequila, fresh lime juice, and triple sec, served with a salted rim.</p>
+                        <div class="item-footer">
+                            <span class="price">$4.50</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('House Margarita', 10.50)">
+                                <i class="fas fa-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <img src="manhatan.jpg" alt="Manhattan">
+                    <div class="item-content">
+                        <h3>Manhattan</h3>
+                        <p>Rye whiskey, sweet vermouth, and bitters, stirred and served with a cherry.</p>
+                        <div class="item-footer">
+                            <span class="price">$5.00</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Manhattan', 13.00)">
+                                <i class="fas fa-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <img src="Cosmopolitan.jpeg" alt="Cosmopolitan">
+                    <div class="item-content">
+                        <h3>Cosmopolitan</h3>
+                        <p>Vodka, cranberry juice, lime juice, and triple sec, served in a chilled martini glass.</p>
+                        <div class="item-footer">
+                            <span class="price">$5.50</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Cosmopolitan', 11.50)">
+                                <i class="fas fa-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <img src="whisky wour.jpg" alt="Whiskey Sour">
+                    <div class="item-content">
+                        <h3>Whiskey Sour</h3>
+                        <p>Bourbon whiskey, fresh lemon juice, simple syrup, and egg white foam.</p>
+                        <div class="item-footer">
+                            <span class="price">$4.00</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Whiskey Sour', 12.00)">
+                                <i class="fas fa-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <img src="espresso martini.jpg" alt="Espresso Martini">
+                    <div class="item-content">
+                        <h3>Espresso Martini</h3>
+                        <p>Vodka, coffee liqueur, fresh espresso, and simple syrup with coffee bean garnish.</p>
+                        <div class="item-footer">
+                            <span class="price">$5.00</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Espresso Martini', 14.00)">
+                                <i class="fas fa-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <img src="aperol spritz.jpeg" alt="Aperol Spritz">
+                    <div class="item-content">
+                        <h3>Aperol Spritz</h3>
+                        <p>Aperol, prosecco, soda water, and orange slice for a refreshing Italian aperitif.</p>
+                        <div class="item-footer">
+                            <span class="price">$4.00</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Aperol Spritz', 10.00)">
+                                <i class="fas fa-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Wine Section -->
+    <section class="menu-section wine-section" id="wine">
+        <div class="container">
+            <h2>Fine Wine Selection</h2>
+            <div class="wine-categories">
+                <div class="wine-category">
+                    <h3><i class="fas fa-wine-glass-alt"></i> Red Wines</h3>
+                    <div class="wine-list">
+                        <div class="wine-item">
+                            <div class="wine-info">
+                                <h4>Chianti Classico</h4>
+                                <p>Tuscany, Italy - Full-bodied with cherry and herb notes</p>
+                            </div>
+                            <div class="wine-prices">
+                                <span class="glass-price">$12</span>
+                                <span class="bottle-price">$48</span>
+                                <button class="add-to-cart-btn" onclick="addToCart('Chianti Classico Glass', 12.00)">Glass</button>
+                                <button class="add-to-cart-btn" onclick="addToCart('Chianti Classico Bottle', 48.00)">Bottle</button>
+                            </div>
+                        </div>
+                        <div class="wine-item">
+                            <div class="wine-info">
+                                <h4>Cabernet Sauvignon</h4>
+                                <p>Napa Valley, CA - Rich and bold with blackcurrant flavors</p>
+                            </div>
+                            <div class="wine-prices">
+                                <span class="glass-price">$15</span>
+                                <span class="bottle-price">$60</span>
+                                <button class="add-to-cart-btn" onclick="addToCart('Cabernet Sauvignon Glass', 15.00)">Glass</button>
+                                <button class="add-to-cart-btn" onclick="addToCart('Cabernet Sauvignon Bottle', 60.00)">Bottle</button>
+                            </div>
+                        </div>
+                        <div class="wine-item">
+                            <div class="wine-info">
+                                <h4>Pinot Noir</h4>
+                                <p>Oregon - Light-bodied with cherry and earthy undertones</p>
+                            </div>
+                            <div class="wine-prices">
+                                <span class="glass-price">$13</span>
+                                <span class="bottle-price">$52</span>
+                                <button class="add-to-cart-btn" onclick="addToCart('Pinot Noir Glass', 13.00)">Glass</button>
+                                <button class="add-to-cart-btn" onclick="addToCart('Pinot Noir Bottle', 52.00)">Bottle</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="wine-category">
+                    <h3><i class="fas fa-wine-glass"></i> White Wines</h3>
+                    <div class="wine-list">
+                        <div class="wine-item">
+                            <div class="wine-info">
+                                <h4>Pinot Grigio</h4>
+                                <p>Veneto, Italy - Crisp and refreshing with citrus notes</p>
+                            </div>
+                            <div class="wine-prices">
+                                <span class="glass-price">$10</span>
+                                <span class="bottle-price">$40</span>
+                                <button class="add-to-cart-btn" onclick="addToCart('Pinot Grigio Glass', 10.00)">Glass</button>
+                                <button class="add-to-cart-btn" onclick="addToCart('Pinot Grigio Bottle', 40.00)">Bottle</button>
+                            </div>
+                        </div>
+                        <div class="wine-item">
+                            <div class="wine-info">
+                                <h4>Chardonnay</h4>
+                                <p>Sonoma County, CA - Buttery with vanilla and oak flavors</p>
+                            </div>
+                            <div class="wine-prices">
+                                <span class="glass-price">$12</span>
+                                <span class="bottle-price">$48</span>
+                                <button class="add-to-cart-btn" onclick="addToCart('Chardonnay Glass', 12.00)">Glass</button>
+                                <button class="add-to-cart-btn" onclick="addToCart('Chardonnay Bottle', 48.00)">Bottle</button>
+                            </div>
+                        </div>
+                        <div class="wine-item">
+                            <div class="wine-info">
+                                <h4>Sauvignon Blanc</h4>
+                                <p>New Zealand - Bright and zesty with tropical fruit notes</p>
+                            </div>
+                            <div class="wine-prices">
+                                <span class="glass-price">$11</span>
+                                <span class="bottle-price">$44</span>
+                                <button class="add-to-cart-btn" onclick="addToCart('Sauvignon Blanc Glass', 11.00)">Glass</button>
+                                <button class="add-to-cart-btn" onclick="addToCart('Sauvignon Blanc Bottle', 44.00)">Bottle</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="wine-category">
+                    <h3><i class="fas fa-glass-cheers"></i> Sparkling & Rosé</h3>
+                    <div class="wine-list">
+                        <div class="wine-item">
+                            <div class="wine-info">
+                                <h4>Prosecco</h4>
+                                <p>Veneto, Italy - Light and bubbly with apple and pear notes</p>
+                            </div>
+                            <div class="wine-prices">
+                                <span class="glass-price">$9</span>
+                                <span class="bottle-price">$36</span>
+                                <button class="add-to-cart-btn" onclick="addToCart('Prosecco Glass', 9.00)">Glass</button>
+                                <button class="add-to-cart-btn" onclick="addToCart('Prosecco Bottle', 36.00)">Bottle</button>
+                            </div>
+                        </div>
+                        <div class="wine-item">
+                            <div class="wine-info">
+                                <h4>Champagne</h4>
+                                <p>France - Premium bubbles with brioche and citrus flavors</p>
+                            </div>
+                            <div class="wine-prices">
+                                <span class="glass-price">$18</span>
+                                <span class="bottle-price">$90</span>
+                                <button class="add-to-cart-btn" onclick="addToCart('Champagne Glass', 18.00)">Glass</button>
+                                <button class="add-to-cart-btn" onclick="addToCart('Champagne Bottle', 90.00)">Bottle</button>
+                            </div>
+                        </div>
+                        <div class="wine-item">
+                            <div class="wine-info">
+                                <h4>Rosé</h4>
+                                <p>Provence, France - Dry and elegant with strawberry hints</p>
+                            </div>
+                            <div class="wine-prices">
+                                <span class="glass-price">$11</span>
+                                <span class="bottle-price">$44</span>
+                                <button class="add-to-cart-btn" onclick="addToCart('Rosé Glass', 11.00)">Glass</button>
+                                <button class="add-to-cart-btn" onclick="addToCart('Rosé Bottle', 44.00)">Bottle</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Desserts Section -->
+    <section class="menu-section desserts-section" id="desserts">
+        <div class="container">
+            <h2>Decadent Desserts</h2>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <img src="tiramisu.jpg" alt="Tiramisu">
+                    <div class="item-content">
+                        <h3>Classic Tiramisu</h3>
+                        <span class="cuisine-tag italian">Italian</span>
+                        <p>Layers of coffee-soaked ladyfingers, mascarpone cream, and cocoa powder.</p>
+                        <div class="item-footer">
+                            <span class="price">$2.00</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Classic Tiramisu', 8.50)">
+                                <i class="fas fa-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <img src="cheescake.webp" alt="New York Cheesecake">
+                    <div class="item-content">
+                        <h3>New York Cheesecake</h3>
+                        <span class="cuisine-tag american">American</span>
+                        <p>Rich and creamy cheesecake with a graham cracker crust, topped with berry compote.</p>
+                        <div class="item-footer">
+                            <span class="price">$2.20</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('New York Cheesecake', 7.50)">
+                                <i class="fas fa-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <img src="lava cake.webp" alt="Chocolate Lava Cake">
+                    <div class="item-content">
+                        <h3>Chocolate Lava Cake</h3>
+                        <p>Warm chocolate cake with a molten center, served with vanilla ice cream.</p>
+                        <div class="item-footer">
+                            <span class="price">$2.50</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Chocolate Lava Cake', 9.00)">
+                                <i class="fas fa-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <img src="pana cota.jpg" alt="Panna Cotta">
+                    <div class="item-content">
+                        <h3>Vanilla Panna Cotta</h3>
+                        <span class="cuisine-tag italian">Italian</span>
+                        <p>Silky smooth vanilla custard topped with fresh berries and mint.</p>
+                        <div class="item-footer">
+                            <span class="price">$1.50</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Vanilla Panna Cotta', 7.00)">
+                                <i class="fas fa-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <img src="apple pie.jpg" alt="Apple Pie">
+                    <div class="item-content">
+                        <h3>Homemade Apple Pie</h3>
+                        <span class="cuisine-tag american">American</span>
+                        <p>Traditional apple pie with cinnamon and spices, served warm with vanilla ice cream.</p>
+                        <div class="item-footer">
+                            <span class="price">$2.00</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Homemade Apple Pie', 6.50)">
+                                <i class="fas fa-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <img src="gelato.jpg" alt="Gelato">
+                    <div class="item-content">
+                        <h3>Artisan Gelato</h3>
+                        <span class="cuisine-tag italian">Italian</span>
+                        <p>Choose from vanilla, chocolate, strawberry, or pistachio. Three scoops per serving.</p>
+                        <div class="item-footer">
+                            <span class="price">$1.00</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Artisan Gelato', 5.50)">
+                                <i class="fas fa-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <img src="Creme-Brulee_8-SQ.webp" alt="Crème Brûlée">
+                    <div class="item-content">
+                        <h3>rème BrûléeC</h3>
+                        <p>Rich vanilla custard topped with caramelized sugar and fresh berries.</p>
+                        <div class="item-footer">
+                            <span class="price">$2.00</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Crème Brûlée', 8.00)">
+                                <i class="fas fa-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <img src="ChocolateMousse.webp" alt="Chocolate Mousse">
+                    <div class="item-content">
+                        <h3>Dark Chocolate Mousse</h3>
+                        <p>Decadent dark chocolate mousse topped with whipped cream and chocolate shavings.</p>
+                        <div class="item-footer">
+                            <span class="price">$2.00</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Dark Chocolate Mousse', 7.50)">
+                                <i class="fas fa-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <img src="Cannoli.jpg" alt="Cannoli">
+                    <div class="item-content">
+                        <h3>Sicilian Cannoli</h3>
+                        <span class="cuisine-tag italian">Italian</span>
+                        <p>Crispy pastry shells filled with sweet ricotta cream and chocolate chips.</p>
+                        <div class="item-footer">
+                            <span class="price">$1.50</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Sicilian Cannoli', 6.00)">
+                                <i class="fas fa-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <img src="bananas foster.jpg" alt="Bananas Foster">
+                    <div class="item-content">
+                        <h3>Bananas Foster</h3>
+                        <span class="cuisine-tag american">American</span>
+                        <p>Caramelized bananas in rum sauce served over vanilla ice cream.</p>
+                        <div class="item-footer">
+                            <span class="price">$2.00</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Bananas Foster', 8.50)">
+                                <i class="fas fa-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <img src="lemon tarte.webp" alt="Lemon Tart">
+                    <div class="item-content">
+                        <h3>Lemon Tart</h3>
+                        <p>Buttery pastry shell filled with tangy lemon curd and topped with meringue.</p>
+                        <div class="item-footer">
+                            <span class="price">$1.50</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Lemon Tart', 7.00)">
+                                <i class="fas fa-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <img src="Chocolate souffle.jpg" alt="Chocolate Soufflé">
+                    <div class="item-content">
+                        <h3>Chocolate Soufflé</h3>
+                        <p>Light and airy chocolate soufflé served with raspberry coulis (allow 20 minutes).</p>
+                        <div class="item-footer">
+                            <span class="price">$2.50</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Chocolate Soufflé', 10.00)">
+                                <i class="fas fa-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Coffee Section -->
+    <section class="menu-section coffee-section" id="coffee">
+        <div class="container">
+            <h2>Gourmet Coffee & Hot Beverages</h2>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <img src="espresso-coffee-recipe04-1.webp" alt="Espresso">
+                    <div class="item-content">
+                        <h3>Espresso</h3>
+                        <p>A concentrated coffee beverage brewed by forcing hot, pressurized water through finely ground coffee.</p>
+                        <div class="item-footer">
+                            <span class="price">$0.80</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Espresso', 3.00)">
+                                <i class="fas fa-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <img src="Latte.jpg" alt="Latte">
+                    <div class="item-content">
+                        <h3>Latte</h3>
+                        <p>Espresso with steamed milk and a thin layer of foam, classic and creamy.</p>
+                        <div class="item-footer">
+                            <span class="price">$1.00</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Latte', 4.50)">
+                                <i class="fas fa-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <img src="capuchino.jpg" alt="Cappuccino">
+                    <div class="item-content">
+                        <h3>Cappuccino</h3>
+                        <p>Equal parts espresso, steamed milk, and frothed milk, topped with a dusting of cocoa.</p>
+                        <div class="item-footer">
+                            <span class="price">$1.00</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Cappuccino', 4.25)">
+                                <i class="fas fa-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <img src="americano.webp" alt="Americano">
+                    <div class="item-content">
+                        <h3>Americano</h3>
+                        <p>Espresso shots topped with hot water, giving it a similar strength to brewed coffee.</p>
+                        <div class="item-footer">
+                            <span class="price">$0.80</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Americano', 3.75)">
+                                <i class="fas fa-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <img src="Macchiato.webp" alt="Macchiato">
+                    <div class="item-content">
+                        <h3>Macchiato</h3>
+                        <p>Espresso stained with a dash of foamed milk, highlighting the coffee's bold flavor.</p>
+                        <div class="item-footer">
+                            <span class="price">$0.80</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Macchiato', 3.90)">
+                                <i class="fas fa-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <img src="Iced Coffee.jpg" alt="Iced Coffee">
+                    <div class="item-content">
+                        <h3>Iced Coffee</h3>
+                        <p>Our signature blend cold-brewed for 12 hours, served over ice with your choice of milk.</p>
+                        <div class="item-footer">
+                            <span class="price">$1.50</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Iced Coffee', 4.75)">
+                                <i class="fas fa-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <img src="mocha.jpg" alt="Mocha">
+                    <div class="item-content">
+                        <h3>Mocha</h3>
+                        <p>Rich espresso blended with chocolate syrup and steamed milk, topped with whipped cream.</p>
+                        <div class="item-footer">
+                            <span class="price">$1.50</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Mocha', 5.25)">
+                                <i class="fas fa-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <img src="hot chocolate.jpg" alt="Hot Chocolate">
+                    <div class="item-content">
+                        <h3>Gourmet Hot Chocolate</h3>
+                        <p>Rich Belgian chocolate melted with steamed milk, topped with whipped cream and marshmallows.</p>
+                        <div class="item-footer">
+                            <span class="price">$1.50</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Gourmet Hot Chocolate', 4.00)">
+                                <i class="fas fa-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brunch Section -->
+    <section class="menu-section brunch-section" id="brunch">
+        <div class="container">
+            <h2>Weekend Brunch</h2>
+            <p class="section-subtitle">Available Saturday & Sunday 10am - 3pm</p>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <img src="eggs benedict.jpg" alt="Eggs Benedict">
+                    <div class="item-content">
+                        <h3>Eggs Benedict</h3>
+                        <span class="cuisine-tag american">American</span>
+                        <p>Poached eggs on English muffins with Canadian bacon and hollandaise sauce.</p>
+                        <div class="item-footer">
+                            <span class="price">$2.00</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Eggs Benedict', 16.00)">
+                                <i class="fas fa-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <img src="pancakes.jpg" alt="Pancakes">
+                    <div class="item-content">
+                        <h3>Blueberry Pancakes</h3>
+                        <span class="cuisine-tag american">American</span>
+                        <p>Fluffy buttermilk pancakes with fresh blueberries, served with maple syrup and butter.</p>
+                        <div class="item-footer">
+                            <span class="price">$2.00</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Blueberry Pancakes', 12.00)">
+                                <i class="fas fa-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <img src="french toast.jpg" alt="French Toast">
+                    <div class="item-content">
+                        <h3>Brioche French Toast</h3>
+                        <p>Thick-cut brioche bread dipped in vanilla custard, served with fresh berries and powdered sugar.</p>
+                        <div class="item-footer">
+                            <span class="price">$2.00</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Brioche French Toast', 13.50)">
+                                <i class="fas fa-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <img src="avocado toast.webp" alt="Avocado Toast">
+                    <div class="item-content">
+                        <h3>Avocado Toast</h3>
+                        <p>Smashed avocado on multigrain toast with cherry tomatoes, feta cheese, and poached egg.</p>
+                        <div class="item-footer">
+                            <span class="price">$1.50</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Avocado Toast', 14.00)">
+                                <i class="fas fa-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <img src="burritos.jpg" alt="Breakfast Burrito">
+                    <div class="item-content">
+                        <h3>Breakfast Burrito</h3>
+                        <p>Scrambled eggs, chorizo, cheese, potatoes, and salsa wrapped in a flour tortilla.</p>
+                        <div class="item-footer">
+                            <span class="price">$2.50</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Breakfast Burrito', 13.00)">
+                                <i class="fas fa-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <img src="mimosa.webp" alt="Mimosa">
+                    <div class="item-content">
+                        <h3>Classic Mimosa</h3>
+                        <p>Fresh orange juice and prosecco served in a champagne flute.</p>
+                        <div class="item-footer">
+                            <span class="price">$2.00</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Classic Mimosa', 8.00)">
+                                <i class="fas fa-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reservation CTA -->
+    <section class="reservation-cta" id="reservations">
+        <div class="container">
+            <h2>Plan Your Perfect Evening</h2>
+            <p>Make a reservation today and let us treat you to an unforgettable dining experience at The Culinary Haven.</p>
+            <button class="cta-button" onclick="openReservationModal()">Make a Reservation</button>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <h2>Contact Us</h2>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Address</h4>
+                            <p>123 Culinary Street<br>Flavor Town, FT 12345</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4>Phone</h4>
+                            <p>(555) 123-4567</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Email</h4>
+                            <p>info@culinaryhaven.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h4>Hours</h4>
+                            <p>Mon-Thu: 11am-10pm<br>
+                               Fri-Sat: 11am-11pm<br>
+                               Sun: 10am-9pm</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <input type="text" id="name" name="name" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" id="email" name="email" placeholder="Your Email" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" id="phone" name="phone" placeholder="Your Phone">
+                        </div>
+                        <div class="form-group">
+                            <select id="subject" name="subject" required>
+                                <option value="">Select Subject</option>
+                                <option value="reservation">Reservation Inquiry</option>
+                                <option value="catering">Catering Services</option>
+                                <option value="feedback">Feedback</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <textarea id="message" name="message" placeholder="Your Message" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">
+                            <i class="fas fa-paper-plane"></i> Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reservation Modal -->
+    <div class="modal" id="reservationModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Make a Reservation</h3>
+                <button class="close-modal" onclick="closeReservationModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="reservationForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="resName">Name</label>
+                        <input type="text" id="resName" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="resEmail">Email</label>
+                        <input type="email" id="resEmail" name="email" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="resPhone">Phone</label>
+                        <input type="tel" id="resPhone" name="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="resGuests">Guests</label>
+                        <select id="resGuests" name="guests" required>
+                            <option value="">Select</option>
+                            <option value="1">1 Guest</option>
+                            <option value="2">2 Guests</option>
+                            <option value="3">3 Guests</option>
+                            <option value="4">4 Guests</option>
+                            <option value="5">5 Guests</option>
+                            <option value="6+">6+ Guests</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="resDate">Date</label>
+                        <input type="date" id="resDate" name="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="resTime">Time</label>
+                        <select id="resTime" name="time" required>
+                            <option value="">Select Time</option>
+                            <option value="11:00">11:00 AM</option>
+                            <option value="11:30">11:30 AM</option>
+                            <option value="12:00">12:00 PM</option>
+                            <option value="12:30">12:30 PM</option>
+                            <option value="13:00">1:00 PM</option>
+                            <option value="13:30">1:30 PM</option>
+                            <option value="14:00">2:00 PM</option>
+                            <option value="18:00">6:00 PM</option>
+                            <option value="18:30">6:30 PM</option>
+                            <option value="19:00">7:00 PM</option>
+                            <option value="19:30">7:30 PM</option>
+                            <option value="20:00">8:00 PM</option>
+                            <option value="20:30">8:30 PM</option>
+                            <option value="21:00">9:00 PM</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="resNotes">Special Requests</label>
+                    <textarea id="resNotes" name="notes" rows="3" placeholder="Any special requests or dietary restrictions..."></textarea>
+                </div>
+                <button type="submit" class="submit-btn">
+                    <i class="fas fa-calendar-check"></i> Confirm Reservation
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Overlay -->
+    <div class="modal-overlay" id="modalOverlay" onclick="closeReservationModal()"></div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <img src="Sleek_Logo_for_Restaurant_Aroma_with_Aroma_Wave-removebg-preview.png" alt="Restaurant Logo">
+                        <span>The Culinary Haven</span>
+                    </div>
+                    <p>Experience exceptional dining with our carefully crafted Italian and American cuisine.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-yelp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#appetizers">Appetizers</a></li>
+                        <li><a href="#salads">Salads</a></li>
+                        <li><a href="#mains">Main Courses</a></li>
+                        <li><a href="#pizza">Pizza</a></li>
+                        <li><a href="#seafood">Seafood</a></li>
+                        <li><a href="#cocktails">Cocktails</a></li>
+                        <li><a href="#wine">Wine</a></li>
+                        <li><a href="#desserts">Desserts</a></li>
+                        <li><a href="#coffee">Coffee</a></li>
+                        <li><a href="#brunch">Brunch</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Culinary Street, Flavor Town, FT 12345</p>
+                    <p><i class="fas fa-phone"></i> (555) 123-4567</p>
+                    <p><i class="fas fa-envelope"></i> info@culinaryhaven.com</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Newsletter</h4>
+                    <p>Subscribe to get updates on special offers and events.</p>
+                    <div class="newsletter-form">
+                        <input type="email" placeholder="Your email">
+                        <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 The Culinary Haven. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Reservation Modal Overlay -->
+    <div id="modalOverlay" class="modal-overlay"></div>
+
+    <!-- Reservation Modal -->
+    <div id="reservationModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>Make a Reservation</h2>
+          <button class="close-modal" onclick="closeReservationModal()">&times;</button>
+        </div>
+        <form id="reservationForm">
+          <div class="form-group">
+            <label for="resName">Name</label>
+            <input type="text" id="resName" name="name" required />
+          </div>
+          <div class="form-group">
+            <label for="resDate">Date</label>
+            <input type="date" id="resDate" name="date" required />
+          </div>
+          <div class="form-group">
+            <label for="resTime">Time</label>
+            <input type="time" id="resTime" name="time" required />
+          </div>
+          <div class="form-group">
+            <label for="resGuests">Guests</label>
+            <input type="number" id="resGuests" name="guests" min="1" required />
+          </div>
+          <button type="submit" class="submit-btn">Submit</button>
+        </form>
+      </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
